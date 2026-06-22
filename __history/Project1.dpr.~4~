@@ -1,0 +1,16 @@
+program Project1;
+
+uses
+  Forms,
+  AnketaWorker in 'AnketaWorker.pas' {Form1},
+  Report in 'Report.pas' {FormReport};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TForm1, Form1);
+  Application.CreateForm(TFormReport, FormReport);
+  Application.Run;
+end.

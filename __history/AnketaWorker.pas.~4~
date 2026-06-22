@@ -1,0 +1,60 @@
+unit AnketaWorker;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, DB, MemDS, DBAccess, Ora;
+
+type
+  TForm1 = class(TForm)
+    Button1: TButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    Label7: TLabel;
+    Label8: TLabel;
+    Button2: TButton;
+    ComboBox1: TComboBox;
+    Edit1: TEdit;
+    ListBox1: TListBox;
+    Button3: TButton;
+    OraSession1: TOraSession;
+    OraQuery1: TOraQuery;
+    procedure Button1Click(Sender: TObject);
+    procedure Button3Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form1: TForm1;
+
+implementation
+
+{$R *.dfm}
+
+procedure TForm1.Button1Click(Sender: TObject);
+var
+  code: Integer;
+  cource_name: String;
+  Location: String;
+  Date: String;
+  value: Double;
+begin
+  //if not TryStrToInt(Edit1.) then
+  
+end;
+
+procedure TForm1.Button3Click(Sender: TObject);
+
+begin
+ListBox1.Items.Clear;
+OraQuery1.SQL.Text := 'SELECT LAST_NAME, FIRST_NAME, MIDLE_NAME FROM pr_ncon n, pr_person p WHERE pr_ncon_id =:p_ncon_id and p.person_code = n.ncon_code';
+OraQuery1.ParamByName('p_ncon_id').AsString := Edit
+end;
+
+end.

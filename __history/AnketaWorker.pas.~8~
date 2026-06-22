@@ -1,0 +1,47 @@
+unit AnketaWorker;
+
+interface
+
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls;
+
+type
+  TFormAnketaWorker = class(TForm)
+    Button1: TButton;
+    CB_WRK_ASSESS1: TComboBox;
+    CB_WRK_ASSESS2: TComboBox;
+    CB_WRK_ASSESS3: TComboBox;
+    CB_WRK_ASSESS4: TComboBox;
+    CB_WRK_ASSESS5: TComboBox;
+    Label9: TLabel;
+    Label14: TLabel;
+    Edit6: TEdit;
+    Label10: TLabel;
+    Label15: TLabel;
+    Edit1: TEdit;
+    Label11: TLabel;
+    Edit2: TEdit;
+    Label16: TLabel;
+    Label12: TLabel;
+    Edit3: TEdit;
+    Label13: TLabel;
+    Edit4: TEdit;
+    Label18: TLabel;
+    Label19: TLabel;
+    Edit5: TEdit;
+    Label1: TLabel;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FormAnketaWorker: TFormAnketaWorker;
+
+implementation
+
+{$R *.dfm}
+
+end.

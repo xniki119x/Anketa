@@ -1,0 +1,209 @@
+unit Report;
+
+interface
+
+uses
+  Excel_TLB, Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, Ora, DB, MemDS, DBAccess, ComObj, ActiveX, ComCtrls;
+
+type
+  TFormReport = class(TForm)
+    Button1: TButton;
+    Label1: TLabel;
+    Label2: TLabel;
+    OraSession1: TOraSession;
+    OraQuery1: TOraQuery;
+    DateTimePicker1: TDateTimePicker;
+    procedure Button1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FormReport: TFormReport;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFormReport.Button1Click(Sender: TObject);
+var
+  date_start, date_end, SQL1, wrk_comment, sup_comment: String;
+  Excel: Variant;
+  row: Integer;
+begin
+  date_start := DateToStr(DateTimePicker1.Date);
+  SQL1 :='SELECT '+
+'  emark.*, '+
+'  pr_pack.fio_by_person_id(emore.pr_person_id) FIO, '+
+'  emore.pr_edu_theme EDU_THEME, '+
+'  einst.pr_edu_inst_name INST_NAME, '+
+'  hr_staff_pack.staff_prof_name( '+
+'    hr_staff_pack.get_staff_id_by_ncon( '+
+'      pr_pack.ncon_id_by_person_id( '+
+'        emore.pr_person_id, '+
+'        pr_pack.firma_id_by_person(emore.pr_person_id, :p_date) '+
+'        ), '+
+'      :p_date '+
+'    ) '+
+'  ) PROF_NAME, '+
+'  hr_staff_pack.sub_ord_staff( '+
+'    hr_staff_pack.get_staff_id_by_ncon( '+
+'      pr_pack.ncon_id_by_person_id( '+
+'        emore.pr_person_id, '+
+'        pr_pack.firma_id_by_person(emore.pr_person_id, :p_date) '+
+'        ), '+
+'      :p_date '+
+'    ), '+
+'    :p_date) SUP_STAFF_ID, '+
+'  hr_staff_pack.staff_person_fio( '+
+'    hr_staff_pack.sub_ord_staff( '+
+'      hr_staff_pack.get_staff_id_by_ncon( '+
+'        pr_pack.ncon_id_by_person_id( '+
+'          emore.pr_person_id, '+
+'          pr_pack.firma_id_by_person(emore.pr_person_id, :p_date) '+
+'          ), '+
+'        :p_date '+
+'      ), '+
+'      :p_date), '+
+'    :p_date, 0) SUP_FIO, '+
+'  hr_pack.dept_name(hr_staff_pack.get_dept_id_by_ncon(:p_ncon_id, :p_date)) DEPT_NAME '+
+'FROM pr_edu_mark emark, pr_edu_more emore, pr_edu_inst einst '+
+'WHERE '+
+'emark.pr_edu_more_id = emore.pr_edu_more_id '+
+'and einst.pr_edu_inst_id = emore.pr_edu_inst_id ';
+  row:=1;
+  try
+     // Создание COM-объекта Excel
+     Excel := CreateOleObject('Excel.Application');
+     // Выключение системных диалоговых окон
+     Excel.DisplayAlerts := False;
+     // Новая рабочая книга
+     Excel.Workbooks.Add;
+     Excel.Workbooks[1].Worksheets[1].Cells[row,1]:=
+     'Результативность обучения персонала за 1 квартал 2025 года';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,1].Font.Size:=18;
+     Excel.Workbooks[1].Worksheets[1].Range['A1:D1'].Merge;
+     row := 3;
+     Excel.Workbooks[1].Worksheets[1].Cells[row,1]:=
+     'Наименование'+sLineBreak+'обучения/аттестации';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,2]:=
+     'Учебный центр';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,3]:=
+     'ФИО сотрудника';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,4]:=
+     'ФИО руководителя';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,5]:=
+     'Должность'+sLineBreak+'сотрудника';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,6]:=
+     'Дополнительные'+sLineBreak+'пожелания работника';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,7]:=
+     'Дополнительные'+sLineBreak+'пожелания руководителя';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,8]:=
+     'оценка'+sLineBreak+'Работника';
+     Excel.Workbooks[1].Worksheets[1].Cells[row,9]:=
+     'оценка'+sLineBreak+'Руководителя';
+
+     OraQuery1.SQL.Text := SQL1;
+     OraQuery1.ParamByName('p_date').AsString := date_start;
+     OraQuery1.Open;
+row := 4;
+while not OraQuery1.Eof do
+begin
+  Excel.Workbooks[1].Worksheets[1].Cells[row,1]:=OraQuery1.FieldByName('EDU_THEME').AsString;
+  Excel.Workbooks[1].Worksheets[1].Cells[row,2]:=OraQuery1.FieldByName('INST_NAME').AsString;
+  Excel.Workbooks[1].Worksheets[1].Cells[row,3]:=OraQuery1.FieldByName('FIO').AsString;
+  Excel.Workbooks[1].Worksheets[1].Cells[row,4]:=OraQuery1.FieldByName('SUP_FIO').AsString;
+  Excel.Workbooks[1].Worksheets[1].Cells[row,5]:=OraQuery1.FieldByName('PROF_NAME').AsString;
+  if not OraQuery1.FieldByName('WRK_MARK1').IsNull then
+  begin
+     Excel.Workbooks[1].Worksheets[1].Cells[row,8]:=
+     (OraQuery1.FieldByName('WRK_MARK1').AsInteger+
+     OraQuery1.FieldByName('WRK_MARK2').AsInteger+
+     OraQuery1.FieldByName('WRK_MARK3').AsInteger+
+     OraQuery1.FieldByName('WRK_MARK4').AsInteger+
+     OraQuery1.FieldByName('WRK_MARK5').AsInteger)/5;
+  end;
+  if not OraQuery1.FieldByName('SUP_MARK1').IsNull then
+  begin
+     Excel.Workbooks[1].Worksheets[1].Cells[row,9]:=
+     (OraQuery1.FieldByName('SUP_MARK1').AsInteger+
+     OraQuery1.FieldByName('SUP_MARK2').AsInteger+
+     OraQuery1.FieldByName('SUP_MARK3').AsInteger+
+     OraQuery1.FieldByName('SUP_MARK4').AsInteger)/4;
+  end;
+
+  if not OraQuery1.FieldByName('WRK_COMMENT').IsNull then
+  begin
+      wrk_comment:=OraQuery1.FieldByName('WRK_COMMENT').AsString;
+  end;
+  if not OraQuery1.FieldByName('WRK_MARK_COMMENT1').IsNull then
+  begin
+      wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('WRK_MARK_COMMENT1').AsString;
+  end;
+  if not OraQuery1.FieldByName('WRK_MARK_COMMENT2').IsNull then
+  begin
+      wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('WRK_MARK_COMMENT2').AsString;
+  end;
+  if not OraQuery1.FieldByName('WRK_MARK_COMMENT3').IsNull then
+  begin
+     wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('WRK_MARK_COMMENT3').AsString;
+  end;
+  if not OraQuery1.FieldByName('WRK_MARK_COMMENT4').IsNull then
+  begin
+     wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('WRK_MARK_COMMENT4').AsString;
+  end;
+  if not OraQuery1.FieldByName('WRK_MARK_COMMENT5').IsNull then
+  begin
+     wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('WRK_MARK_COMMENT5').AsString;
+  end;
+  Excel.Workbooks[1].Worksheets[1].Cells[row,6]:=wrk_comment;
+
+
+
+  if not OraQuery1.FieldByName('SUP_COMMENT1').IsNull then
+  begin
+      wrk_comment:=OraQuery1.FieldByName('SUP_COMMENT1').AsString;
+  end;
+  if not OraQuery1.FieldByName('SUP_COMMENT2').IsNull then
+  begin
+      wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('SUP_COMMENT2').AsString;
+  end;
+  if not OraQuery1.FieldByName('SUP_COMMENT3').IsNull then
+  begin
+      wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('SUP_COMMENT3').AsString;
+  end;
+  if not OraQuery1.FieldByName('SUP_MARK_COMMENT1').IsNull then
+  begin
+      wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('SUP_MARK_COMMENT1').AsString;
+  end;
+  if not OraQuery1.FieldByName('SUP_MARK_COMMENT2').IsNull then
+  begin
+      wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('SUP_MARK_COMMENT2').AsString;
+  end;
+  if not OraQuery1.FieldByName('SUP_MARK_COMMENT3').IsNull then
+  begin
+     wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('SUP_MARK_COMMENT3').AsString;
+  end;
+  if not OraQuery1.FieldByName('SUP_MARK_COMMENT4').IsNull then
+  begin
+     wrk_comment:=wrk_comment+sLineBreak+OraQuery1.FieldByName('SUP_MARK_COMMENT4').AsString;
+  end;
+  Excel.Workbooks[1].Worksheets[1].Cells[row,7]:=sup_comment;
+
+  wrk_comment:='';
+  sup_comment:='';
+  row:=row+1;
+  OraQuery1.Next;
+end;
+OraQuery1.Close;
+
+     Excel.Visible := True;
+  except
+    ShowMessage('Excel error');
+  end;
+end;
+
+end.

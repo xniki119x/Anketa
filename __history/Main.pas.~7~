@@ -1,0 +1,172 @@
+unit Main;
+
+interface
+{$H+}
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, DB, MemDS, DBAccess, Ora, OdacVcl, Menus;
+
+type
+  TFormMain = class(TForm)
+    LabelFullName: TLabel;
+    ComboBox1: TComboBox;
+    Edit_NCON_ID: TEdit;
+    ListBox1: TListBox;
+    Button3: TButton;
+    OraSession1: TOraSession;
+    OraQuery1: TOraQuery;
+    ConnectDialog1: TConnectDialog;
+    Label3: TLabel;
+    Label4: TLabel;
+    LabelJob: TLabel;
+    LabelDept: TLabel;
+    LabelTheme: TLabel;
+    LabelInst: TLabel;
+    Label8: TLabel;
+    MainMenu1: TMainMenu;
+    N1231: TMenuItem;
+    ButtonStartAnketa: TButton;
+    procedure Button3Click(Sender: TObject);
+    procedure ListBox1Click(Sender: TObject);
+    procedure N1231Click(Sender: TObject);
+    procedure ButtonStartAnketaClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+    i : Integer;
+    arr_id, arr_theme, arr_inst_name : array[0..9] of string;
+    isWorker: Boolean;
+    procedure b3click;
+  end;
+
+var
+  FormMain: TFormMain;
+
+implementation
+
+uses AnketaWorker, Report, AnketaSupervisor;
+
+{$R *.dfm}
+
+procedure TFormMain.ButtonStartAnketaClick(Sender: TObject);
+begin
+
+  if not isWorker then
+  begin
+    AnketaWorker.FormAnketaWorker.P_EDU_MORE_ID := arr_id[ListBox1.ItemIndex];
+    AnketaWorker.FormAnketaWorker.OraSession1 := OraSession1;
+    AnketaWorker.FormAnketaWorker.OraQuery1 := OraQuery1;
+    AnketaWorker.FormAnketaWorker.Visible := True;
+  end else begin
+    AnketaSupervisor.FormAnketaSupervisor.P_EDU_MORE_ID := arr_id[ListBox1.ItemIndex];
+    AnketaSupervisor.FormAnketaSupervisor.OraSession1 := OraSession1;
+    AnketaSupervisor.FormAnketaSupervisor.OraQuery1 := OraQuery1;
+    AnketaSupervisor.FormAnketaSupervisor.Visible := True;
+  end;
+end;
+
+procedure TFormMain.b3click();
+begin
+   FormMain.Button3Click(nil);
+end;
+
+procedure TFormMain.Button3Click(Sender: TObject);
+var
+  lname, fname, mname, full_name, job, dept_name, p_person_id : string;
+  SQL1, SQL2: AnsiString;
+  is_worker_anketa: Boolean;
+
+begin
+is_worker_anketa:= True;
+i := 0;
+ButtonStartAnketa.Enabled:=False;
+//
+SQL1 := 'SELECT ' +
+  'pr_pack.fio_by_ncon_id(:p_ncon_id) FIO, ' +
+  'hr_staff_pack.staff_prof_name(hr_staff_pack.get_staff_id_by_ncon( :p_ncon_id, :p_date)) PROF_NAME, ' +
+  'hr_pack.dept_name(hr_staff_pack.get_dept_id_by_ncon(:p_ncon_id, :p_date)) DEPT_NAME, ' +
+  'pr_pack.get_person_id_by_ncon_id(:p_ncon_id) PR_PERSON_ID ' +
+'FROM pr_ncon n ' +
+'WHERE n.pr_ncon_id = :p_ncon_id ';
+//SQL1 := 'SELECT LAST_NAME, FIRST_NAME, MIDLE_NAME, PERMIT_JOB, n.PR_NCON_ID, wc.PR_WRK_COMPANY_ID, p.PR_PERSON_ID, '+
+//'hr_pack.dept_name(n.dept_id) DEPT_NAME FROM pr_ncon n, pr_person p, pr_wrk_company wc WHERE n.pr_ncon_id =:p_ncon_id and n.pr_wrk_company_id = wc.pr_wrk_company_id and p.pr_person_id = wc.pr_person_id';
+//
+//SQL2 := '';
+SQL2 := 'SELECT PR_EDU_MORE_ID, PR_EDU_THEME, PR_EDU_INST_NAME ' +
+'FROM orders.pr_edu_more e, orders.pr_edu_inst i '+
+'WHERE e.pr_person_id = :p_person_id ' +
+'and i.pr_edu_inst_id = e.pr_edu_inst_id ' +
+'and NOT EXISTS(SELECT m.pr_edu_more_id FROM pr_edu_mark m WHERE e.pr_edu_more_id = m.pr_edu_more_id) ';
+ListBox1.Items.Clear;
+LabelFullName.Caption := 'ФИО: ';
+LabelJob.Caption := 'Должность: ';
+LabelDept.Caption := 'Подразделение: ';
+LabelTheme.Caption:='Название учебного курса: ';
+LabelInst.Caption:='Место проведения: ';
+OraQuery1.SQL.Text := SQL1;
+OraQuery1.ParamByName('p_ncon_id').AsString := Edit_NCON_ID.Text;
+OraQuery1.ParamByName('p_date').AsDate := Date;
+OraQuery1.Open;
+while not OraQuery1.Eof do
+begin
+  //lname := OraQuery1.FieldByName('LAST_NAME').AsString;
+  //fname := OraQuery1.FieldByName('FIRST_NAME').AsString;
+ // mname := OraQuery1.FieldByName('MIDLE_NAME').AsString;
+  job := OraQuery1.FieldByName('PROF_NAME').AsString;
+  dept_name := OraQuery1.FieldByName('DEPT_NAME').AsString;
+  full_name := OraQuery1.FieldByName('FIO').AsString;//lname + ' ' + fname + ' ' + mname;
+
+  p_person_id := OraQuery1.FieldByName('PR_PERSON_ID').AsString;
+  LabelFullName.Caption := 'ФИО: '+ full_name;// + ' ' + p_person_id;
+  LabelJob.Caption := 'Должность: '+job;
+  LabelDept.Caption := 'Подразделение: '+dept_name;
+  OraQuery1.Next;
+end;
+OraQuery1.Close;
+i:=0;
+OraQuery1.SQL.Text := SQL2;
+OraQuery1.ParamByName('p_person_id').AsString := p_person_id;
+OraQuery1.Open;
+
+while not OraQuery1.Eof do
+begin
+  ListBox1.Items.Add(OraQuery1.FieldByName('PR_EDU_THEME').AsString);
+
+  arr_id[i]:=         OraQuery1.FieldByName('PR_EDU_MORE_ID').AsString;
+  arr_theme[i]:=      OraQuery1.FieldByName('PR_EDU_THEME').AsString;
+  arr_inst_name[i]:=  OraQuery1.FieldByName('PR_EDU_INST_NAME').AsString;
+
+  i:=i+1;
+
+  OraQuery1.Next;
+end;
+//if ListBox1.Items.Count = 0 then ListBox1.Items.Add('Отсутствуют');
+OraQuery1.Close;
+end;
+
+procedure TFormMain.ListBox1Click(Sender: TObject);
+var
+  PR_EDU_MORE_ID, PR_EDU_THEME, PR_EDU_INST_NAME, str1:String;
+begin
+  LabelTheme.Caption:='Название учебного курса: ' + arr_theme[ListBox1.ItemIndex];
+  LabelInst.Caption:= 'Место проведения: ' + arr_inst_name[ListBox1.ItemIndex];
+
+  LabelTheme.Hint:= arr_theme[ListBox1.ItemIndex];
+  LabelInst.Hint:= arr_inst_name[ListBox1.ItemIndex];
+  ButtonStartAnketa.Enabled:=True;
+end;
+
+procedure TFormMain.N1231Click(Sender: TObject);
+
+begin
+  if formReport = nil then
+  begin
+    formReport := Report.formReport;
+  end;
+  formReport.oraSession1 := oraSession1;
+  formReport.oraQuery1 := oraQuery1;
+  formReport.Visible := True;
+end;
+
+end.

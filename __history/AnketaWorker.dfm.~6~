@@ -1,0 +1,485 @@
+object Form1: TForm1
+  Left = 0
+  Top = 0
+  Caption = #1040#1085#1082#1077#1090#1072
+  ClientHeight = 653
+  ClientWidth = 800
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  OldCreateOrder = False
+  PixelsPerInch = 96
+  TextHeight = 19
+  object Label2: TLabel
+    Left = 319
+    Top = 8
+    Width = 41
+    Height = 19
+    Caption = #1060#1048#1054':'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label3: TLabel
+    Left = 111
+    Top = 8
+    Width = 127
+    Height = 19
+    Caption = #1050#1086#1085#1090#1088#1072#1082#1090#1085#1099#1081' '#8470':'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label4: TLabel
+    Left = 8
+    Top = 8
+    Width = 32
+    Height = 19
+    Caption = #1043#1086#1076':'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label1: TLabel
+    Left = 319
+    Top = 33
+    Width = 88
+    Height = 19
+    Caption = #1044#1086#1083#1078#1085#1086#1089#1090#1100':'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label5: TLabel
+    Left = 319
+    Top = 58
+    Width = 119
+    Height = 19
+    Caption = #1055#1086#1076#1088#1072#1079#1076#1077#1083#1077#1085#1080#1077':'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label6: TLabel
+    Left = 319
+    Top = 83
+    Width = 192
+    Height = 19
+    Caption = #1053#1072#1079#1074#1072#1085#1080#1077' '#1091#1095#1077#1073#1085#1086#1075#1086' '#1082#1091#1088#1089#1072':'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Label7: TLabel
+    Left = 319
+    Top = 108
+    Width = 141
+    Height = 19
+    Caption = #1052#1077#1089#1090#1086' '#1087#1088#1086#1074#1077#1076#1077#1085#1080#1103':'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+    ParentShowHint = False
+    ShowHint = True
+  end
+  object Label8: TLabel
+    Left = 8
+    Top = 64
+    Width = 78
+    Height = 19
+    Caption = #1054#1073#1091#1095#1077#1085#1080#1103':'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+  end
+  object Button1: TButton
+    Left = 560
+    Top = 620
+    Width = 201
+    Height = 25
+    Caption = #1057#1086#1093#1088#1072#1085#1080#1090#1100
+    TabOrder = 0
+    Visible = False
+    OnClick = Button1Click
+  end
+  object Button2: TButton
+    Left = 767
+    Top = 620
+    Width = 25
+    Height = 25
+    Caption = 'X'
+    TabOrder = 1
+    Visible = False
+  end
+  object ComboBox1: TComboBox
+    Left = 46
+    Top = 5
+    Width = 59
+    Height = 27
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ItemHeight = 19
+    ParentFont = False
+    TabOrder = 2
+    Text = '2026'
+  end
+  object Edit_NCON_ID: TEdit
+    Left = 244
+    Top = 5
+    Width = 69
+    Height = 27
+    Hint = 'hcon id'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 3
+    Text = '97681'
+  end
+  object ListBox1: TListBox
+    Left = 8
+    Top = 89
+    Width = 305
+    Height = 323
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ItemHeight = 19
+    ParentFont = False
+    TabOrder = 4
+    OnClick = ListBox1Click
+  end
+  object Button3: TButton
+    Left = 8
+    Top = 38
+    Width = 305
+    Height = 25
+    Caption = #1053#1072#1081#1090#1080
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 5
+    OnClick = Button3Click
+  end
+  object GB_ANKETA_WORKER: TGroupBox
+    Left = 319
+    Top = 170
+    Width = 473
+    Height = 444
+    TabOrder = 6
+    Visible = False
+    object Label9: TLabel
+      Left = 3
+      Top = 3
+      Width = 320
+      Height = 19
+      Caption = #1044#1086#1089#1090#1091#1087#1085#1086#1089#1090#1100' '#1087#1086#1076#1072#1095#1080' '#1084#1072#1090#1077#1088#1080#1072#1083#1072':'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+    end
+    object Label10: TLabel
+      Left = 3
+      Top = 61
+      Width = 454
+      Height = 61
+      Caption = 
+        #1059#1076#1086#1074#1083#1077#1090#1074#1086#1088#1077#1085#1085#1086#1089#1090#1100' '#1086#1090' '#1086#1073#1091#1095#1077#1085#1080#1103'('#1087#1086#1083#1091#1095#1077#1085#1085#1099#1084#1080' '#1084#1072#1090#1077#1088#1080#1072#1083#1072#1084#1080', '#1089#1087#1086#1089#1086#1073#1086#1084' ' +
+        #1087#1086#1076#1072#1095#1080' '#1084#1072#1090#1077#1088#1080#1072#1083#1072', '#1087#1088#1086#1076#1086#1083#1078#1080#1090#1077#1083#1100#1085#1086#1089#1090#1100' '#1086#1073#1091#1095#1077#1085#1080#1103', '#1093#1074#1072#1090#1080#1083#1086' '#1083#1080' '#1074#1088#1077#1084#1077#1085#1080 +
+        ' '#1085#1072' '#1086#1073#1089#1091#1078#1076#1077#1085#1080#1077' '#1074#1089#1077#1093' '#1074#1086#1087#1088#1086#1089#1086#1074'):'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object Label11: TLabel
+      Left = 3
+      Top = 153
+      Width = 454
+      Height = 38
+      Caption = #1055#1086#1083#1077#1079#1085#1086#1089#1090#1100' '#1087#1086#1083#1091#1095#1077#1085#1085#1099#1093' '#1079#1085#1072#1085#1080#1081' '#1080' '#1085#1072#1074#1099#1082#1086#1074' '#1076#1083#1103' '#1088#1077#1072#1083#1100#1085#1086#1081' '#1088#1072#1073#1086#1090#1099':'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object Label12: TLabel
+      Left = 3
+      Top = 227
+      Width = 454
+      Height = 57
+      Caption = 
+        #1043#1086#1090#1086#1074#1099' '#1083#1080' '#1074#1085#1077#1089#1090#1080' '#1087#1088#1077#1076#1083#1086#1078#1077#1085#1080#1103' '#1087#1086' '#1091#1083#1091#1095#1096#1077#1085#1080#1102' '#1087#1088#1086#1094#1077#1089#1089#1086#1074' '#1088#1072#1073#1086#1090#1099' '#1087#1086#1089#1083#1077 +
+        ' '#1087#1088#1086#1074#1077#1076#1077#1085#1085#1086#1075#1086' '#1086#1073#1091#1095#1077#1085#1080#1103':'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object Label13: TLabel
+      Left = 3
+      Top = 300
+      Width = 454
+      Height = 38
+      Caption = #1042' '#1082#1072#1082#1086#1081' '#1089#1090#1077#1087#1077#1085#1080' '#1073#1099#1083#1080' '#1076#1086#1089#1090#1080#1075#1085#1091#1090#1099' '#1074#1072#1096#1080' '#1094#1077#1083#1080' '#1085#1072' '#1076#1072#1085#1085#1086#1084' '#1082#1091#1088#1089#1077' :'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      WordWrap = True
+    end
+    object Label14: TLabel
+      Left = 47
+      Top = 28
+      Width = 96
+      Height = 19
+      Caption = #1055#1088#1080#1084#1077#1095#1072#1085#1080#1077':'
+    end
+    object Label15: TLabel
+      Left = 47
+      Top = 123
+      Width = 96
+      Height = 19
+      Caption = #1055#1088#1080#1084#1077#1095#1072#1085#1080#1077':'
+    end
+    object Label16: TLabel
+      Left = 47
+      Top = 202
+      Width = 96
+      Height = 19
+      Caption = #1055#1088#1080#1084#1077#1095#1072#1085#1080#1077':'
+    end
+    object Label17: TLabel
+      Left = 47
+      Top = 270
+      Width = 96
+      Height = 19
+      Caption = #1055#1088#1080#1084#1077#1095#1072#1085#1080#1077':'
+    end
+    object Label18: TLabel
+      Left = 47
+      Top = 344
+      Width = 96
+      Height = 19
+      Caption = #1055#1088#1080#1084#1077#1095#1072#1085#1080#1077':'
+    end
+    object Label19: TLabel
+      Left = 3
+      Top = 377
+      Width = 398
+      Height = 19
+      Caption = #1050#1072#1082#1080#1077' '#1090#1077#1084#1099' '#1074#1099' '#1073#1099' '#1093#1086#1090#1077#1083#1080' '#1074#1082#1083#1102#1095#1080#1090#1100' '#1074' '#1082#1091#1088#1089' '#1086#1073#1091#1095#1077#1085#1080#1103'?'
+    end
+    object Edit6: TEdit
+      Left = 149
+      Top = 28
+      Width = 308
+      Height = 27
+      TabOrder = 0
+    end
+    object Edit1: TEdit
+      Left = 149
+      Top = 120
+      Width = 308
+      Height = 27
+      TabOrder = 1
+    end
+    object Edit2: TEdit
+      Left = 149
+      Top = 197
+      Width = 308
+      Height = 27
+      TabOrder = 2
+    end
+    object Edit3: TEdit
+      Left = 149
+      Top = 267
+      Width = 308
+      Height = 27
+      TabOrder = 3
+    end
+    object Edit4: TEdit
+      Left = 149
+      Top = 344
+      Width = 308
+      Height = 27
+      TabOrder = 4
+    end
+    object Edit5: TEdit
+      Left = 3
+      Top = 402
+      Width = 454
+      Height = 27
+      TabOrder = 5
+    end
+  end
+  object CB_WRK_ASSESS1: TComboBox
+    Left = 322
+    Top = 198
+    Width = 38
+    Height = 27
+    ItemHeight = 19
+    TabOrder = 7
+    Visible = False
+    Items.Strings = (
+      '2'
+      '3'
+      '4'
+      '5')
+  end
+  object CB_WRK_ASSESS2: TComboBox
+    Left = 322
+    Top = 290
+    Width = 38
+    Height = 27
+    ItemHeight = 19
+    TabOrder = 8
+    Visible = False
+    Items.Strings = (
+      '2'
+      '3'
+      '4'
+      '5')
+  end
+  object CB_WRK_ASSESS3: TComboBox
+    Left = 322
+    Top = 367
+    Width = 38
+    Height = 27
+    ItemHeight = 19
+    TabOrder = 9
+    Visible = False
+    Items.Strings = (
+      '2'
+      '3'
+      '4'
+      '5')
+  end
+  object CB_WRK_ASSESS4: TComboBox
+    Left = 322
+    Top = 437
+    Width = 38
+    Height = 27
+    ItemHeight = 19
+    TabOrder = 10
+    Visible = False
+    Items.Strings = (
+      '2'
+      '3'
+      '4'
+      '5')
+  end
+  object CB_WRK_ASSESS5: TComboBox
+    Left = 322
+    Top = 514
+    Width = 38
+    Height = 27
+    ItemHeight = 19
+    TabOrder = 11
+    Visible = False
+    Items.Strings = (
+      '2'
+      '3'
+      '4'
+      '5')
+  end
+  object Edit7: TEdit
+    Left = 319
+    Top = 128
+    Width = 473
+    Height = 36
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    TabOrder = 12
+  end
+  object OraSession1: TOraSession
+    Left = 552
+  end
+  object OraQuery1: TOraQuery
+    Session = OraSession1
+    Left = 520
+  end
+  object ConnectDialog1: TConnectDialog
+    Caption = 'Connect'
+    ConnectButton = 'Connect'
+    CancelButton = 'Cancel'
+    Server.Caption = 'Server'
+    Server.Visible = True
+    Server.Order = 1
+    UserName.Caption = 'User Name'
+    UserName.Visible = True
+    UserName.Order = 2
+    Password.Caption = 'Password'
+    Password.Visible = True
+    Password.Order = 3
+    Home.Caption = 'Home Name'
+    Home.Visible = False
+    Home.Order = 0
+    Direct.Caption = 'Direct'
+    Direct.Visible = False
+    Direct.Order = 6
+    Schema.Caption = 'Schema'
+    Schema.Visible = False
+    Schema.Order = 4
+    Role.Caption = 'Connect Mode'
+    Role.Visible = False
+    Role.Order = 5
+    Left = 488
+  end
+end

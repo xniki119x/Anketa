@@ -1,0 +1,96 @@
+unit AnketaWorker;
+
+interface
+{$H+}
+uses
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
+  Dialogs, StdCtrls, DB, MemDS, DBAccess, Ora, OdacVcl;
+
+type
+  TForm1 = class(TForm)
+    Button1: TButton;
+    Label2: TLabel;
+    Button2: TButton;
+    ComboBox1: TComboBox;
+    Edit_NCON_ID: TEdit;
+    ListBox1: TListBox;
+    Button3: TButton;
+    OraSession1: TOraSession;
+    OraQuery1: TOraQuery;
+    ConnectDialog1: TConnectDialog;
+    Label3: TLabel;
+    Label4: TLabel;
+    Label1: TLabel;
+    Label5: TLabel;
+    Label6: TLabel;
+    Label7: TLabel;
+    Label8: TLabel;
+    procedure Button1Click(Sender: TObject);
+    procedure Button3Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  Form1: TForm1;
+
+implementation
+
+{$R *.dfm}
+
+procedure TForm1.Button1Click(Sender: TObject);
+var
+  code: Integer;
+  cource_name: String;
+  Location: String;
+  Date: String;
+  value: Double;
+begin
+  //if not TryStrToInt(Edit1.) then
+
+end;
+
+procedure TForm1.Button3Click(Sender: TObject);
+var
+  lname, fname, mname, full_name, job, dept_name, p_person_id : string;
+  SQL1, SQL2: AnsiString;
+begin
+SQL1 := 'SELECT LAST_NAME, FIRST_NAME, MIDLE_NAME, PERMIT_JOB, n.PR_NCON_ID, wc.PR_WRK_COMPANY_ID, p.PR_PERSON_ID, '+'hr_pack.dept_name(n.dept_id) DEPT_NAME FROM pr_ncon n, pr_person p, pr_wrk_company wc WHERE n.pr_ncon_id =:p_ncon_id and n.pr_wrk_company_id = wc.pr_wrk_company_id and p.pr_person_id = wc.pr_person_id';
+SQL2 := 'select e.* from orders.pr_edu_more e WHERE e.pr_person_id = :p_person_id';
+ListBox1.Items.Clear;
+OraQuery1.SQL.Text := SQL1;
+OraQuery1.ParamByName('p_ncon_id').AsString := Edit_NCON_ID.Text;
+OraQuery1.Open;
+while not OraQuery1.Eof do
+begin
+  lname := OraQuery1.FieldByName('LAST_NAME').AsString;
+  fname := OraQuery1.FieldByName('FIRST_NAME').AsString;
+  mname := OraQuery1.FieldByName('MIDLE_NAME').AsString;
+  job := OraQuery1.FieldByName('PERMIT_JOB').AsString;
+  dept_name := OraQuery1.FieldByName('DEPT_NAME').AsString;
+  full_name := lname + ' ' + fname + ' ' + mname;
+
+  p_person_id := OraQuery1.FieldByName('PR_PERSON_ID').AsString;;
+  Label2.Caption := 'ФИО: '+ full_name + ' ' + p_person_id;
+  Label1.Caption := 'Должность: '+job;
+  Label5.Caption := 'Подразделение: '+dept_name;
+  OraQuery1.Next;
+end;
+OraQuery1.Close;
+
+OraQuery1.SQL.Text := SQL2;
+OraQuery1.ParamByName('p_person_id').AsString := p_person_id;
+OraQuery1.Open;
+while not OraQuery1.Eof do
+begin
+  ListBox1.Items.Add(OraQuery1.FieldByName('PR_EDU_THEME').AsString);
+  OraQuery1.Next;
+end;
+if ListBox1.Items.Count = 0 then
+ListBox1.Items.Add('Отсутствуют');
+OraQuery1.Close;
+end;
+
+end.
